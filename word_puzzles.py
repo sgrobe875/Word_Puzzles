@@ -1,5 +1,5 @@
 # Created June 2023
-# Last updated February 2025
+# Last updated December 2026
 
 
 # DIRECTIONS:
@@ -27,6 +27,7 @@
 # import necessary packages
 import pandas as pd
 import requests
+from selenium import webdriver
 import datetime
 import re
 import os
@@ -230,12 +231,18 @@ for blacklisted_word in blacklisted_words:
 
 # First, scrape for one-grams that aren't in our existing data set plus two-grams that START with the word
 
+# create a header to set the user-agent when we go out to the website
+headers = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+}
+
 # URL - '/s/' indicates "starting" with the word; append the user's word to get the complete URL
 URL = 'https://www.thefreedictionary.com/s/' + user_word
 
 # get all HTML from the web page
-page = requests.get(URL)
+page = requests.get(URL, headers = headers)
 text = page.text
+
 
 # flag for whether the user entered a valid word; assume valid until proven otherwise
 valid_search = True
@@ -321,7 +328,7 @@ if valid_search:
     # otherwise, workflow is identical to above
     
     # get the HTML from the page
-    page = requests.get(URL)
+    page = requests.get(URL, headers = headers)
     text = page.text
     
     
