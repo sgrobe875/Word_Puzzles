@@ -27,7 +27,6 @@
 # import necessary packages
 import pandas as pd
 import requests
-from selenium import webdriver
 import datetime
 import re
 import os
